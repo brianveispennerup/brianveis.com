@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Veis Pennerup – Artist</title>
+<meta name="description" content="Paintings, monotypes and mixed media by Brian Veis Pennerup.">
+<meta property="og:title" content="Brian Veis Pennerup – Artist">
+<meta property="og:description" content="Paintings, monotypes and mixed media by Brian Veis Pennerup.">
+<meta property="og:image" content="billeder/featured-triptych.jpg">
+<style>
+  @font-face{font-family:"Nunito";src:url("fonts/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000;font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Nunito";src:url("fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 1000;font-display:swap;
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  :root{ --sort:#000; --tekst:#262626; --grå:#737373; --linje:#dbdbdb; --knap:#efefef; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--tekst);font:16px/1.6 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:935px;margin:0 auto;padding:0 20px}
+
+  header{border-bottom:1px solid var(--linje);background:#fff;position:sticky;top:0;z-index:10}
+  header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-weight:300;font-size:21px;letter-spacing:.01em;white-space:nowrap}
+  nav{display:flex;align-items:center;gap:22px}
+  nav a{font-size:14px;color:var(--grå)}
+  nav a:hover{color:var(--sort)}
+  nav .knap{color:#fff}
+  .knap{display:inline-block;background:var(--knap);border-radius:8px;padding:7px 16px;font-size:14px;font-weight:600;transition:background .15s;color:var(--tekst)}
+  .knap:hover{background:#dbdbdb}
+  .knap.bla{background:#262626;color:#fff}
+  .knap.bla:hover{background:#000}
+  #works{scroll-margin-top:84px}
+  .sektion{scroll-margin-top:24px}
+
+  /* roligt galleri: ét billede ad gangen, langsom overtoning */
+  .scene{position:relative;height:calc(100svh - 64px);min-height:420px;max-height:900px;margin:0 auto;max-width:1400px}
+  .scene img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:calc(100% - 48px);max-height:calc(100% - 64px);width:auto;height:auto;opacity:0;transition:opacity 2.5s ease-in-out}
+  .scene img.vist{opacity:1}
+  .scene.hurtig img{transition-duration:.8s}
+  .scene.efter{height:min(80vh,760px);margin-top:56px}
+  /* diskrete pile i slideshowet */
+  .scene-pil{position:absolute;top:0;bottom:0;width:18%;max-width:180px;background:none;border:0;cursor:pointer;
+    font:200 56px/1 "Nunito",sans-serif;color:#262626;opacity:0;transition:opacity .4s;z-index:2}
+  .scene-pil.v{left:0;text-align:left;padding-left:12px}
+  .scene-pil.h{right:0;text-align:right;padding-right:12px}
+  .scene:hover .scene-pil{opacity:.25}
+  .scene .scene-pil:hover,.scene-pil:focus-visible{opacity:.7}
+  @media (hover:none){ .scene-pil{opacity:.3;font-size:30px;width:22%} }
+
+  .faner{display:flex;justify-content:center;gap:48px;margin-top:8px}
+  .faner button{background:none;border:0;border-top:1px solid transparent;padding:16px 0;font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--grå);cursor:pointer;font-weight:500}
+  .faner button.aktiv{border-top-color:var(--sort);color:var(--sort)}
+
+  .gitter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .felt{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:#f5f5f5}
+  .felt img{width:100%;height:100%;object-fit:cover}
+  .felt .over{position:absolute;inset:0;background:rgba(0,0,0,.35);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;opacity:0;transition:opacity .15s}
+  .felt:hover .over{opacity:1}
+  .over b{font-size:17px;font-weight:400}
+  .over span{font-size:13px}
+  .maerke{position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+  .maerke.solgt{background:#000;color:#fff}
+  .flere{position:absolute;top:10px;right:10px;width:20px;height:20px}
+  .tom{grid-column:1/-1;text-align:center;color:var(--grå);padding:60px 0}
+
+  .sektion{padding:56px 0 0;border-top:1px solid var(--linje);margin-top:56px}
+  .sektion h2{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+  .udst{list-style:none}
+  .udst li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #efefef}
+  .udst .aar{color:var(--grå)}
+  .udst .sted{color:var(--grå);font-size:14px}
+  .om{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .om p{margin-bottom:14px;max-width:34em}
+  .om img{width:100%;height:auto}
+  .om{align-items:center}
+
+  footer{padding:56px 0 48px;text-align:center;font-size:12px;color:var(--grå)}
+
+  /* værk-visning */
+  .lys{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:50;padding:40px}
+  .lys.aaben{display:flex}
+  .kort{background:#fff;display:flex;max-width:1040px;height:min(88vh,760px);width:100%;border-radius:4px;overflow:hidden}
+  .karrusel{flex:1.6;background:#fafafa;position:relative;min-width:0;display:flex;align-items:center;justify-content:center}
+  .karrusel img{max-width:100%;max-height:100%;object-fit:contain}
+  .pil{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:18px;line-height:32px;cursor:pointer;color:#000}
+  .pil.v{left:12px}.pil.h{right:12px}
+  .prikker{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+  .prikker span{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.25)}
+  .prikker span.aktiv{background:#262626}
+  .side{flex:1;padding:24px;min-width:260px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+  .side h3{font-size:22px;font-weight:300}
+  .side .grå{color:var(--grå);font-size:14px}
+  .side .nr{font-size:12px;color:var(--grå);letter-spacing:.04em}
+  .miniaturer{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .miniaturer img{width:56px;height:56px;object-fit:cover;cursor:pointer;opacity:.55;border-radius:2px}
+  .miniaturer img.aktiv{opacity:1;outline:2px solid #000;outline-offset:1px}
+  .side .knap{align-self:flex-start;margin-top:16px}
+  .naviger{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;font-size:14px;color:var(--grå);border-top:1px solid #efefef}
+  .naviger button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+  .naviger button:hover{color:#000}
+  .luk{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:32px;cursor:pointer;padding:10px;line-height:1;z-index:2}
+
+  @media (max-width:735px){
+    nav{gap:12px}
+    .logo{font-size:17px}
+    nav a{font-size:13px}
+    nav .knap{padding:6px 12px}
+    nav a[href="#works"]{display:none}
+    nav .skjul{display:none}
+    .faner{gap:22px}
+    .faner button{font-size:11px}
+    .gitter{gap:2px}
+    .wrap.ud{padding:0}
+    .scene{height:52svh;min-height:0}
+    .scene img{max-width:calc(100% - 24px);max-height:calc(100% - 32px)}
+    .om{grid-template-columns:1fr;gap:24px}
+    .udst li{grid-template-columns:70px 1fr}
+    .lys{padding:0}
+    .kort{flex-direction:column;height:100%;border-radius:0}
+    .karrusel{flex:none;height:62vh}
+    .side{min-width:0}
+    .over{display:none!important}
+    .luk{color:#000;top:4px;right:6px}
+  }
+</style>
+</head>
+<body>
+
+<!--
+  HOW TO UPDATE / SÅDAN OPDATERER DU  (se SAADAN-OPDATERER-DU.txt)
+  1. Læg billederne af det nye værk i mappen "billeder".
+  2. Find listen WORKS længere nede og kopiér en blok.
+  3. Ret oplysningerne.
+  4. Upload hele mappen igen på Netlify.
+-->
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Brian Veis Pennerup</a>
+    <nav>
+      <a href="#works">Works</a>
+      <a href="#exhibitions" class="skjul">Exhibitions</a>
+      <a href="#about">About</a>
+      <a class="knap bla" id="mail-knap" href="#">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="scene" id="scene" aria-label="Installation views and process"></div>
+
+  <div class="wrap ud" id="works">
+    <div class="faner" id="faner"></div>
+    <div class="gitter" id="gitter"></div>
+  </div>
+
+  <div class="wrap">
+    <section class="sektion" id="exhibitions">
+      <h2>Exhibitions</h2>
+      <ul class="udst" id="udst"></ul>
+      <h2 style="margin-top:48px">Education</h2>
+      <ul class="udst" id="udd"></ul>
+    </section>
+
+    <section class="sektion" id="about">
+      <h2>About</h2>
+      <div class="om">
+        <div>
+          <p>Brian Veis Pennerup's practice centres on developing processes: methods that produce a specific expression. The same procedure is repeated across different works, which can give the paintings a graphic expression.</p>
+          <p>The surface is built in whole planes with paint rollers. Translucent glazes are applied in layers, so that colour arises through optical mixing on the canvas.</p>
+          <p style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="knap bla" id="mail-knap-2" href="#">Get in touch</a>
+            <a class="knap" id="insta-knap" href="#" target="_blank" rel="noopener">Instagram</a>
+          </p>
+        </div>
+        <img src="billeder/featured-process-studio.jpg" alt="The artist in front of three paintings in the studio">
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>© <span id="aar"></span> Brian Veis Pennerup · All works protected by copyright</footer>
+
+<div class="lys" id="lys" role="dialog" aria-modal="true">
+  <button class="luk" aria-label="Close">×</button>
+  <div class="kort">
+    <div class="karrusel">
+      <img id="stort" alt="">
+      <button class="pil v" id="pil-v" aria-label="Previous image">‹</button>
+      <button class="pil h" id="pil-h" aria-label="Next image">›</button>
+      <div class="prikker" id="prikker"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DINE OPLYSNINGER
+   ============================================================ */
+const NAME = "Brian Veis Pennerup";
+const MAIL = "brian.veis.pennerup@protonmail.com";
+const INSTAGRAM = "https://www.instagram.com/brian_veis/";
+
+/* DINE VÆRKER – nyeste øverst.
+   id:        kort, unikt navn uden mellemrum (bruges i links og mails)
+   category:  "Paintings", "Monotype" eller "Mixed Media"
+   images:    første billede vises i gitteret, resten kan man bladre i
+   status:    "available", "sold" eller ""      new:true viser "New"   */
+const WORKS = [
+  { id:"red-mountain", title:"Untitled (Red Mountain)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/red-mountain-front.jpg","billeder/red-mountain-1.jpg","billeder/red-mountain-side.jpg"], status:"" },
+  { id:"orange-slope", title:"Untitled (Orange Slope)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/orange-slope-front.jpg","billeder/orange-slope-cropped.jpg","billeder/orange-slope-side.jpg"], status:"" },
+  { id:"dark-ridge", title:"Untitled (Dark Ridge)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/dark-ridge-front-2.jpg","billeder/dark-ridge-cropped-2.jpg","billeder/dark-ridge-side-2.jpg"], status:"" },
+  { id:"canyon", title:"Untitled (Canyon)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/canyon-1.jpg"], status:"" },
+  { id:"dusk", title:"Untitled (Dusk)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/dusk-1.jpg","billeder/dusk-2.jpg","billeder/dusk-3.jpg"], status:"" },
+  { id:"ochre", title:"Untitled (Ochre)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/ochre-1.jpg","billeder/ochre-2.jpg"], status:"" },
+  { id:"red-valley", title:"Untitled (Red Valley)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/red-1.jpg","billeder/red-2.jpg"], status:"" },
+  { id:"peach", title:"Untitled (Peach)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/peach-1.jpg","billeder/peach-2.jpg"], status:"" },
+  { id:"night", title:"Untitled (Night)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
+    images:["billeder/night-1.jpg","billeder/night-2.jpg"], status:"" },
+];
+
+/* GALLERI MED INSTALLATIONSBILLEDER, GRUPPER OG PROCES
+   Viser ét billede ad gangen og glider langsomt videre.
+   FEATURED_POSITION: "top" = øverst på siden, "after" = efter værkerne */
+const FEATURED_POSITION = "top";
+const SECONDS_PER_IMAGE = 7.5;  // 5 sek. stille + 2,5 sek. fade
+const FEATURED = [
+  { image:"billeder/featured-diptych-2.jpg",          caption:"" },
+  { image:"billeder/featured-diptych-2-angle.jpg",    caption:"" },
+  { image:"billeder/featured-diptych-3.jpg",          caption:"" },
+  { image:"billeder/featured-diptych-3-angle.jpg",    caption:"" },
+  { image:"billeder/featured-studio-2.jpg",           caption:"" },
+  { image:"billeder/featured-triptych.jpg",          caption:"Installation view, triptych" },
+  { image:"billeder/featured-triptych-angle-1.jpg",  caption:"" },
+  { image:"billeder/featured-diptych.jpg",           caption:"Installation view, diptych" },
+  { image:"billeder/featured-triptych-detail.jpg",   caption:"" },
+  { image:"billeder/featured-diptych-angle.jpg",     caption:"" },
+  { image:"billeder/featured-triptych-angle-2.jpg",  caption:"" },
+  { image:"billeder/featured-diptych-2-angle-2.jpg",  caption:"" },
+  { image:"billeder/featured-process-studio.jpg",     caption:"" },
+];
+
+/* DINE UDSTILLINGER – nyeste øverst */
+const EXHIBITIONS = [
+  { year:"2026", title:"Fluctuations", place:"VÆG Contemporary Art Gallery, Aalborg · 16 May – 13 June" },
+  { year:"2025", title:"Of Repetition and Recognition (with Chiara Bastoni)", place:"KUNE Festival, Rocketroom, Ungdomsøen · 30 July – 3 August" },
+  { year:"2025", title:"Interferens (with Vivian Høi Nielsen)", place:"Baunhøj Mølle, Grenaa · opening 4 July" },
+  { year:"2024", title:"G105: Spring24 (group exhibition)", place:"Gjellerupvej 105, Brabrand · 27 April – 5 May" },
+  { year:"2024", title:"Winter Selections (group exhibition)", place:"VÆG Contemporary Art Gallery, Aalborg" },
+  { year:"2008", title:"Engelsholm Summer Exhibition (group exhibition)", place:"Engelsholm Højskole, Bredsten" },
+  { year:"2007", title:"Engelsholm Winter Exhibition (group exhibition)", place:"Engelsholm Højskole, Bredsten" },
+];
+
+/* DIN UDDANNELSE – nyeste øverst */
+const EDUCATION = [
+  { year:"2018", title:"MSc in Mathematics", place:"Aarhus University" },
+  { year:"2017", title:"BA in Philosophy", place:"Aarhus University" },
+  { year:"2015", title:"BSc in Mathematics", place:"Aarhus University" },
+  { year:"2008", title:"Visual Art and Sculpture", place:"Engelsholm Højskole" },
+];
+
+/* ---------- herunder behøver du ikke rette noget ---------- */
+const CATEGORIES = ["All","Paintings","Monotype","Mixed Media"];
+const gitter = document.getElementById('gitter'), faner = document.getElementById('faner');
+let vist = WORKS, vIdx = 0, bIdx = 0;
+const statusText = s => s==='sold' ? 'Sold' : s==='available' ? 'Available' : '';
+const absUrl = p => new URL(p, location.href).href;
+const ikonFlere = '<svg class="flere" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 6v12a2 2 0 0 0 2 2h12v-2H6V8H4Z" style="filter:drop-shadow(0 0 2px rgba(0,0,0,.5))"/></svg>';
+
+function tegn(liste){
+  vist = liste;
+  gitter.innerHTML = liste.length ? liste.map((v,i)=>`
+    <div class="felt" data-i="${i}">
+      <img src="${v.images[0]}" alt="${v.title}, ${v.medium}, ${v.size}" loading="lazy">
+      ${v.new ? '<span class="maerke">New</span>' : v.status==='sold' ? '<span class="maerke solgt">Sold</span>' : ''}
+      ${v.images.length>1 ? ikonFlere : ''}
+      <div class="over"><b>${v.title}</b><span>${[v.medium,v.size].filter(Boolean).join(' · ')}</span></div>
+    </div>`).join('') : '<div class="tom">No works in this category yet.</div>';
+}
+/* kategorier uden værker skjules automatisk, indtil du lægger et værk i dem */
+faner.innerHTML = CATEGORIES.filter(c=>c==='All'||WORKS.some(v=>v.category===c)).map((s,i)=>`<button class="${i?'':'aktiv'}">${s}</button>`).join('');
+faner.onclick = e=>{
+  if(e.target.tagName!=='BUTTON') return;
+  [...faner.children].forEach(b=>b.classList.toggle('aktiv', b===e.target));
+  const s = e.target.textContent;
+  tegn(s==='All' ? WORKS : WORKS.filter(v=>v.category===s));
+};
+tegn(WORKS);
+
+const liste = arr => arr.map(u=>
+  `<li><span class="aar">${u.year}</span><div>${u.title}<div class="sted">${u.place}</div></div></li>`).join('');
+document.getElementById('udst').innerHTML = liste(EXHIBITIONS);
+document.getElementById('udd').innerHTML = liste(EDUCATION);
+
+/* værk-visning */
+const lys = document.getElementById('lys');
+function mailTil(v){
+  const link = location.href.split('#')[0] + '#work=' + v.id;
+  const emne = `Inquiry: "${v.title}" (${v.id})`;
+  const tekst =
+`Hi ${NAME.split(" ")[0]},
+
+I am interested in the work "${v.title}".
+
+Work reference: ${v.id}
+${[v.medium, v.size, v.year].filter(Boolean).join(', ')}
+See the work: ${link}
+Image: ${absUrl(v.images[0])}
+
+My message:
+
+`;
+  return `mailto:${MAIL}?subject=${encodeURIComponent(emne)}&body=${encodeURIComponent(tekst)}`;
+}
+function visBillede(){
+  const v = vist[vIdx], n = v.images.length;
+  bIdx = (bIdx+n)%n;
+  const img = document.getElementById('stort'); img.src = v.images[bIdx]; img.alt = `${v.title} – image ${bIdx+1} of ${n}`;
+  document.getElementById('pil-v').style.display = document.getElementById('pil-h').style.display = n>1 ? '' : 'none';
+  document.getElementById('prikker').innerHTML = n>1 ? v.images.map((_,i)=>`<span class="${i===bIdx?'aktiv':''}"></span>`).join('') : '';
+  document.querySelectorAll('.miniaturer img').forEach((m,i)=>m.classList.toggle('aktiv', i===bIdx));
+}
+function vis(i){
+  vIdx = (i+vist.length)%vist.length; bIdx = 0; const v = vist[vIdx];
+  document.getElementById('side').innerHTML =
+    `<div class="nr">${v.category.toUpperCase()}</div><h3>${v.title}</h3>` +
+    (v.medium ? `<div>${v.medium}</div>` : '') +
+    `<div class="grå">${[v.size, v.year].filter(Boolean).join(' · ')}</div>` +
+    (statusText(v.status) ? `<div class="grå">${statusText(v.status)}</div>` : '') +
+    (v.images.length>1 ? `<div class="miniaturer">${v.images.map((b,k)=>`<img src="${b}" data-k="${k}" alt="">`).join('')}</div>` : '') +
+    (v.status!=='sold' ? `<a class="knap bla" href="${mailTil(v)}">Inquire about this work</a>` : '') +
+    `<div class="naviger"><button id="forrige-vaerk">← Previous work</button><button id="naeste-vaerk">Next work →</button></div>`;
+  document.querySelectorAll('.miniaturer img').forEach(m=>m.onclick=()=>{ bIdx=+m.dataset.k; visBillede(); });
+  document.getElementById('forrige-vaerk').onclick = ()=>vis(vIdx-1);
+  document.getElementById('naeste-vaerk').onclick = ()=>vis(vIdx+1);
+  visBillede();
+  lys.classList.add('aaben');
+  history.replaceState(null,'','#work='+v.id);
+}
+function luk(){ lys.classList.remove('aaben'); history.replaceState(null,'',location.pathname+location.search); }
+gitter.onclick = e=>{ const f=e.target.closest('.felt'); if(f) vis(+f.dataset.i); };
+document.getElementById('pil-v').onclick = ()=>{ bIdx--; visBillede(); };
+document.getElementById('pil-h').onclick = ()=>{ bIdx++; visBillede(); };
+lys.querySelector('.luk').onclick = luk;
+lys.onclick = e=>{ if(e.target===lys) luk(); };
+document.onkeydown = e=>{
+  if(!lys.classList.contains('aaben')) return;
+  if(e.key==='Escape') luk();
+  if(e.key==='ArrowLeft'){ bIdx--; visBillede(); }
+  if(e.key==='ArrowRight'){ bIdx++; visBillede(); }
+};
+/* swipe på mobil */
+let sx=null; const kar=document.querySelector('.karrusel');
+kar.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+kar.addEventListener('touchend',e=>{ if(sx===null) return; const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>40){ bIdx+= d<0?1:-1; visBillede(); } sx=null; });
+
+/* roligt galleri: ét billede ad gangen, glider langsomt over i det næste */
+const scene = document.getElementById('scene');
+if(FEATURED_POSITION==='after') { scene.classList.add('efter'); document.getElementById('works').after(scene); }
+if(FEATURED.length){
+  scene.innerHTML = FEATURED.map((f,i)=>`<img src="${f.image}" alt="${f.caption||'Installation view'}" class="${i?'':'vist'}" ${i?'loading="lazy"':''}>`).join('');
+  const billeder = [...scene.children]; let nu = 0, timer = null;
+  const stille = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gaaTil(n){
+    billeder[nu].classList.remove('vist');
+    nu = (n + billeder.length) % billeder.length;
+    billeder[nu].classList.add('vist');
+  }
+  function start(){
+    clearInterval(timer);
+    if(billeder.length>1 && !stille) timer = setInterval(()=>{ if(!document.hidden) gaaTil(nu+1); }, SECONDS_PER_IMAGE*1000);
+  }
+  let hurtigTimer=null;
+  function manuelt(retning){
+    billeder.forEach(b=>b.loading='eager');
+    scene.classList.add('hurtig'); clearTimeout(hurtigTimer);
+    hurtigTimer = setTimeout(()=>scene.classList.remove('hurtig'), 900);
+    gaaTil(nu+retning); start();
+  }
+  if(billeder.length>1){
+    scene.insertAdjacentHTML('beforeend',
+      '<button class="scene-pil v" aria-label="Previous image">‹</button><button class="scene-pil h" aria-label="Next image">›</button>');
+    scene.querySelector('.scene-pil.v').onclick = ()=>manuelt(-1);
+    scene.querySelector('.scene-pil.h').onclick = ()=>manuelt(1);
+    let sx=null;
+    scene.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+    scene.addEventListener('touchend',e=>{ if(sx===null) return; const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>40) manuelt(d<0?1:-1); sx=null; });
+    document.addEventListener('keydown',e=>{
+      if(document.getElementById('lys').classList.contains('aaben')) return;
+      const r=scene.getBoundingClientRect(); if(r.bottom<0 || r.top>innerHeight) return;
+      if(e.key==='ArrowRight') manuelt(1);
+      if(e.key==='ArrowLeft') manuelt(-1);
+    });
+  }
+  start();
+} else scene.style.display='none';
+
+/* åbn et bestemt værk fra et link: ...#work=id */
+const m = location.hash.match(/work=([^&]+)/);
+if(m){ const i = WORKS.findIndex(v=>v.id===decodeURIComponent(m[1])); if(i>=0) vis(i); }
+
+const mail = `mailto:${MAIL}?subject=${encodeURIComponent('Inquiry from website')}`;
+document.getElementById('mail-knap').href = mail;
+document.getElementById('mail-knap-2').href = mail;
+document.getElementById('insta-knap').href = INSTAGRAM;
+document.getElementById('aar').textContent = new Date().getFullYear();
+</script>
+
+<!-- STATISTIK (GoatCounter, gratis og uden cookie-banner).
+     Når du har en konto på goatcounter.com: erstat DITNAVN med dit kode-navn
+     og fjern kommentar-tegnene omkring linjen nedenfor. -->
+<!-- <script data-goatcounter="https://DITNAVN.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</body>
+</html>
