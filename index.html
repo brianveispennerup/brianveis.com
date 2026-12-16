@@ -299,7 +299,9 @@
   .over b{font-size:17px;font-weight:400}
   .over span{font-size:13px}
   .maerke{position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
-  .maerke.solgt{background:#000;color:#fff}
+  .prik{position:absolute;top:12px;left:12px;width:10px;height:10px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+  .solgt-felt{align-self:flex-start;margin-top:16px;padding:7px 16px;border:1px solid var(--linje);border-radius:8px;font-size:14px;color:var(--grå);display:flex;align-items:center;gap:8px}
+  .solgt-felt::before{content:"";width:8px;height:8px;border-radius:50%;background:#c8102e}
   .flere{position:absolute;top:10px;right:10px;width:20px;height:20px}
   .tom{grid-column:1/-1;text-align:center;color:var(--grå);padding:60px 0}
 
@@ -451,7 +453,7 @@ const WORKS = [
   { id:"red-mountain", title:"Untitled (Red Mountain)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
     images:["billeder/red-mountain-front.jpg","billeder/red-mountain-1.jpg","billeder/red-mountain-side.jpg"], status:"" },
   { id:"orange-slope", title:"Untitled (Orange Slope)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
-    images:["billeder/orange-slope-front.jpg","billeder/orange-slope-cropped.jpg","billeder/orange-slope-side.jpg"], status:"" },
+    images:["billeder/orange-slope-front.jpg","billeder/orange-slope-cropped.jpg","billeder/orange-slope-side.jpg"], status:"sold" },
   { id:"dark-ridge", title:"Untitled (Dark Ridge)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
     images:["billeder/dark-ridge-front-2.jpg","billeder/dark-ridge-cropped-2.jpg","billeder/dark-ridge-side-2.jpg"], status:"" },
   { id:"canyon", title:"Untitled (Canyon)", year:2026, category:"Paintings", medium:"Acrylic, shellac and marine varnish on canvas", size:"190 × 130 cm",
@@ -512,7 +514,7 @@ const EDUCATION = [
 const CATEGORIES = ["All","Paintings","Monotype","Mixed Media"];
 const gitter = document.getElementById('gitter'), faner = document.getElementById('faner');
 let vist = WORKS, vIdx = 0, bIdx = 0;
-const statusText = s => s==='sold' ? 'Sold' : s==='available' ? 'Available' : '';
+const statusText = s => s==='available' ? 'Available' : '';
 const absUrl = p => new URL(p, location.href).href;
 const ikonFlere = '<svg class="flere" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 6v12a2 2 0 0 0 2 2h12v-2H6V8H4Z" style="filter:drop-shadow(0 0 2px rgba(0,0,0,.5))"/></svg>';
 
@@ -521,7 +523,8 @@ function tegn(liste){
   gitter.innerHTML = liste.length ? liste.map((v,i)=>`
     <div class="felt" data-i="${i}">
       <img src="${v.images[0]}" alt="${v.title}, ${v.medium}, ${v.size}" loading="lazy">
-      ${v.new ? '<span class="maerke">New</span>' : v.status==='sold' ? '<span class="maerke solgt">Sold</span>' : ''}
+      ${v.new ? '<span class="maerke">New</span>' : ''}
+      ${v.status==='sold' ? '<span class="prik" title="In a private collection"></span>' : ''}
       ${v.images.length>1 ? ikonFlere : ''}
       <div class="over"><b>${v.title}</b><span>${[v.medium,v.size].filter(Boolean).join(' · ')}</span></div>
     </div>`).join('') : '<div class="tom">No works in this category yet.</div>';
@@ -577,7 +580,7 @@ function vis(i){
     `<div class="grå">${[v.size, v.year].filter(Boolean).join(' · ')}</div>` +
     (statusText(v.status) ? `<div class="grå">${statusText(v.status)}</div>` : '') +
     (v.images.length>1 ? `<div class="miniaturer">${v.images.map((b,k)=>`<img src="${b}" data-k="${k}" alt="">`).join('')}</div>` : '') +
-    (v.status!=='sold' ? `<a class="knap bla" href="${mailTil(v)}">Inquire about this work</a>` : '') +
+    (v.status!=='sold' ? `<a class="knap bla" href="${mailTil(v)}">Inquire about this work</a>` : '<div class="solgt-felt">In a private collection</div>') +
     `<div class="naviger"><button id="forrige-vaerk">← Previous work</button><button id="naeste-vaerk">Next work →</button></div>`;
   document.querySelectorAll('.miniaturer img').forEach(m=>m.onclick=()=>{ bIdx=+m.dataset.k; visBillede(); });
   document.getElementById('forrige-vaerk').onclick = ()=>vis(vIdx-1);
