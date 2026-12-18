@@ -349,11 +349,22 @@
   .k-top h3{font-size:30px;font-weight:300;line-height:1.25}
   .k-top .k-maal{color:var(--grå);margin-top:8px}
   .k-top .k-under{color:var(--grå);margin-top:4px}
+  .lb-form{margin-top:18px}
+  .lb-form .k-lille{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--linje)}
+  .lb-form .k-rad{grid-template-columns:92px 1fr;min-height:50px}
+  .lb-form .k-rad span,.lb-form .k-rad input,.lb-form .k-rad textarea{font-size:15px}
+  .lb-form .k-rad input,.lb-form .k-rad textarea{padding:13px 0}
+  .lb-form .k-rad.besked span{padding-top:13px}
+  .lb-form textarea{min-height:100px}
+  .lb-form .k-send{margin-top:16px;padding:11px 24px;font-size:15px}
+  .lb-form .k-tjek{margin-top:16px;font-size:15px}
+  .lb-form .k-tak{padding:20px 0;text-align:left}
+  .lb-form .k-tak h3{font-size:22px}
   .k-rad{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;border-bottom:1px solid var(--linje);min-height:64px}
-  .k-rad label,.k-rad .k-lbl{color:var(--grå);font-size:16px}
+  .k-rad span{color:var(--grå);font-size:16px}
   .k-rad input,.k-rad textarea{border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--tekst);width:100%;padding:18px 0}
   .k-rad.besked{align-items:start}
-  .k-rad.besked label{padding-top:18px}
+  .k-rad.besked span{padding-top:18px}
   .k-rad textarea{min-height:130px;resize:vertical}
   .k-rad:focus-within{border-bottom-color:#8e8e8e}
   .k-vaerk{display:flex;align-items:center;gap:12px;padding:12px 0}
@@ -388,9 +399,12 @@
     .om{grid-template-columns:1fr;gap:24px}
     .k-top h3{font-size:24px}
     .k-rad{grid-template-columns:96px 1fr;min-height:56px}
-    .k-rad label,.k-rad .k-lbl{font-size:15px}
+    .k-rad span{font-size:15px}
     .k-rad input,.k-rad textarea{padding:15px 0}
-    .k-rad.besked label{padding-top:15px}
+    .k-rad.besked span{padding-top:15px}
+    .lys.med-form .kort{overflow-y:auto}
+    .lys.med-form .karrusel{flex:none;height:60svh}
+    .lys.med-form .side{overflow:visible}
     .udst li{grid-template-columns:70px 1fr}
     .lys{padding:0}
     .kort{flex-direction:column;height:100%;height:100dvh;max-height:none;border-radius:0}
@@ -465,33 +479,7 @@
 
     <section class="sektion" id="contact">
       <h2>Contact</h2>
-      <div class="kontakt">
-        <form id="k-form" novalidate>
-          <div class="k-top">
-            <h3 id="k-titel">Get in touch</h3>
-            <div class="k-maal skjult" id="k-maal"></div>
-            <div class="k-under" id="k-under">Questions about works, exhibitions or studio visits are welcome.</div>
-          </div>
-          <div class="k-rad skjult" id="k-vaerk-rad">
-            <div class="k-lbl">Work</div>
-            <div class="k-vaerk"><img id="k-vaerk-img" alt=""><span id="k-vaerk-tekst"></span>
-              <svg class="k-laas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            </div>
-          </div>
-          <div class="k-rad"><label for="k-navn">Full name*</label><input id="k-navn" name="name" autocomplete="name" required></div>
-          <div class="k-rad"><label for="k-mail">Email*</label><input id="k-mail" name="email" type="email" autocomplete="email" required></div>
-          <div class="k-rad"><label for="k-land">Country</label><input id="k-land" name="country" autocomplete="country-name"></div>
-          <div class="k-rad besked"><label for="k-besked">Message*</label><textarea id="k-besked" name="message" required></textarea></div>
-          <input type="checkbox" name="botcheck" class="skjult" tabindex="-1" autocomplete="off">
-          <label class="k-tjek"><input type="checkbox" id="k-nyt"> Keep me updated by email</label>
-          <div class="k-fejl skjult" id="k-fejl" role="alert"></div>
-          <button class="k-send" type="submit" id="k-send">Send inquiry</button>
-        </form>
-        <div class="k-tak skjult" id="k-tak">
-          <h3>Thank you</h3>
-          <p>Your message has been sent. I will get back to you soon.</p>
-        </div>
-      </div>
+      <div class="kontakt" id="k-holder"></div>
     </section>
   </div>
 </main>
@@ -657,10 +645,17 @@ function vis(i){
     `<div class="grå">${[v.size, v.year].filter(Boolean).join(' · ')}</div>` +
     (statusText(v.status) ? `<div class="grå">${statusText(v.status)}</div>` : '') +
     (v.images.length>1 ? `<div class="miniaturer">${v.images.map((b,k)=>`<img src="${b}" data-k="${k}" alt="">`).join('')}</div>` : '') +
-    (v.status!=='sold' ? `<button class="knap bla" id="spoerg" style="border:0;cursor:pointer;font-family:inherit">Inquire about this work</button>` : '<div class="solgt-felt">In a private collection</div>') +
+    (v.status!=='sold' ? `<button class="knap bla" id="spoerg" style="border:0;cursor:pointer;font-family:inherit">Inquire about this work</button><div class="lb-form skjult" id="lb-form">${formHTML(v)}</div>` : '<div class="solgt-felt">In a private collection</div>') +
     `<div class="naviger"><button id="forrige-vaerk">← Previous work</button><button id="naeste-vaerk">Next work →</button></div>`;
   document.querySelectorAll('.miniaturer img').forEach(m=>m.onclick=()=>{ bIdx=+m.dataset.k; visBillede(); });
-  const sp = document.getElementById('spoerg'); if(sp) sp.onclick = ()=>{ luk(); visKontakt(v); };
+  const sp = document.getElementById('spoerg'); lys.classList.remove('med-form');
+  if(sp){
+    const lf = document.getElementById('lb-form'); bindForm(lf, v);
+    sp.onclick = ()=>{
+      sp.classList.add('skjult'); lf.classList.remove('skjult'); lys.classList.add('med-form');
+      setTimeout(()=>{ lf.scrollIntoView({behavior:'smooth', block:'start'}); lf.querySelector('input[name=name]').focus({preventScroll:true}); }, 30);
+    };
+  }
   document.getElementById('forrige-vaerk').onclick = ()=>vis(vIdx-1);
   document.getElementById('naeste-vaerk').onclick = ()=>vis(vIdx+1);
   visBillede();
@@ -668,71 +663,68 @@ function vis(i){
   history.replaceState(null,'','#work='+v.id);
   if (typeof taelVaerk==='function') taelVaerk(v);
 }
-/* kontaktformular (sektion nederst) */
-const kForm = document.getElementById('k-form');
-let kVaerk = null;
-function saetVaerk(v){
-  kVaerk = v;
-  document.getElementById('k-titel').textContent = v ? `Inquire about “${v.title}”` : 'Get in touch';
-  const maal = document.getElementById('k-maal');
-  maal.textContent = v ? [v.size, v.year].filter(Boolean).join(' · ') : '';
-  maal.classList.toggle('skjult', !v);
-  document.getElementById('k-under').textContent = v ? 'Fill out the form for pricing and information.' : 'Questions about works, exhibitions or studio visits are welcome.';
-  document.getElementById('k-vaerk-rad').classList.toggle('skjult', !v);
-  if (v){
-    document.getElementById('k-vaerk-img').src = v.images[0];
-    document.getElementById('k-vaerk-tekst').textContent = v.title;
-  }
+/* kontaktformular: bruges både i værkvinduet og i Contact-sektionen nederst */
+function formHTML(v){
+  return `<form class="kf" novalidate>
+    ${v ? '<div class="k-lille">Send an inquiry</div>'
+        : '<div class="k-top"><h3>Get in touch</h3><div class="k-under">Questions about works, exhibitions or studio visits are welcome.</div></div>'}
+    <label class="k-rad"><span>Full name*</span><input name="name" autocomplete="name" required></label>
+    <label class="k-rad"><span>Email*</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="k-rad"><span>Country</span><input name="country" autocomplete="country-name"></label>
+    <label class="k-rad besked"><span>Message*</span><textarea name="message" required placeholder="${v ? 'For example: Is it available, and what is the price?' : ''}"></textarea></label>
+    <input type="checkbox" name="botcheck" class="skjult" tabindex="-1" autocomplete="off">
+    <label class="k-tjek"><input type="checkbox" name="updates"> Keep me updated by email</label>
+    <div class="k-fejl skjult" role="alert"></div>
+    <button class="k-send" type="submit">${v ? 'Send inquiry' : 'Send message'}</button>
+  </form>
+  <div class="k-tak skjult"><h3>Thank you</h3><p>Your message has been sent. I will get back to you soon.</p></div>`;
 }
-function visKontakt(v){
-  saetVaerk(v);
-  kForm.classList.remove('skjult');
-  document.getElementById('k-tak').classList.add('skjult');
+function bindForm(root, v){
+  const f = root.querySelector('form'), fejl = root.querySelector('.k-fejl'), knap = root.querySelector('.k-send');
+  const tekstKnap = knap.textContent;
+  f.onsubmit = async e=>{
+    e.preventDefault();
+    const navn = f.name.value.trim(), epost = f.email.value.trim(), land = f.country.value.trim(), besked = f.message.value.trim(), nyt = f.updates.checked;
+    if(!navn || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(epost) || !besked){
+      fejl.textContent = 'Please fill in your name, a valid email and a message.';
+      fejl.classList.remove('skjult'); return;
+    }
+    fejl.classList.add('skjult');
+    const emne = v ? `Inquiry – ${v.title}` : 'Message from brianveis.com';
+    const link = v ? location.href.split('#')[0] + '#work=' + v.id : '';
+    /* uden Web3Forms-nøgle: åbn mail-appen med det hele udfyldt */
+    if (!FORM_KEY){
+      const tekst = `${besked}\n\n${navn}${land ? ', ' + land : ''}\n${epost}${nyt ? '\n(Would like updates by email)' : ''}${link ? '\n\n–\n' + link : ''}`;
+      location.href = `mailto:${MAIL}?subject=${encodeURIComponent(emne)}&body=${encodeURIComponent(tekst)}`;
+      return;
+    }
+    knap.disabled = true; knap.textContent = 'Sending…';
+    const data = { access_key: FORM_KEY, subject: emne, from_name: 'brianveis.com',
+      name: navn, email: epost, country: land || '–', message: besked,
+      updates: nyt ? 'Yes, keep me updated' : 'No', botcheck: f.botcheck.checked };
+    if (v){ data.work = `${v.title} · ${v.size||''}`; data.link = link; }
+    try{
+      const r = await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok || j.success===false) throw new Error(j.message||'fejl');
+      f.reset(); f.classList.add('skjult');
+      root.querySelector('.k-tak').classList.remove('skjult');
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'inquiry/' + (v ? v.id : 'general'), title: 'Message sent', event: true });
+    }catch(err){
+      fejl.innerHTML = `Sorry, the message could not be sent. Please write to <a href="mailto:${MAIL}">${MAIL}</a>.`;
+      fejl.classList.remove('skjult');
+    }
+    knap.disabled = false; knap.textContent = tekstKnap;
+  };
+}
+const kHolder = document.getElementById('k-holder');
+kHolder.innerHTML = formHTML(null); bindForm(kHolder, null);
+function visKontakt(){
   document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
-  setTimeout(()=>document.getElementById('k-navn').focus({preventScroll:true}), 700);
 }
-kForm.onsubmit = async e=>{
-  e.preventDefault();
-  const fejl = document.getElementById('k-fejl');
-  const navn = document.getElementById('k-navn').value.trim();
-  const epost = document.getElementById('k-mail').value.trim();
-  const land = document.getElementById('k-land').value.trim();
-  const besked = document.getElementById('k-besked').value.trim();
-  const nyt = document.getElementById('k-nyt').checked;
-  if(!navn || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(epost) || !besked){
-    fejl.textContent = 'Please fill in your name, a valid email and a message.';
-    fejl.classList.remove('skjult'); return;
-  }
-  fejl.classList.add('skjult');
-  const emne = kVaerk ? `Inquiry – ${kVaerk.title}` : 'Message from brianveis.com';
-  const link = kVaerk ? location.href.split('#')[0] + '#work=' + kVaerk.id : '';
-  /* uden Web3Forms-nøgle: åbn mail-appen med det hele udfyldt */
-  if (!FORM_KEY){
-    const tekst = `${besked}\n\n${navn}${land ? ', ' + land : ''}\n${epost}${nyt ? '\n(Would like updates by email)' : ''}${link ? '\n\n–\n' + link : ''}`;
-    location.href = `mailto:${MAIL}?subject=${encodeURIComponent(emne)}&body=${encodeURIComponent(tekst)}`;
-    return;
-  }
-  const knap = document.getElementById('k-send'); knap.disabled = true; knap.textContent = 'Sending…';
-  const data = { access_key: FORM_KEY, subject: emne, from_name: 'brianveis.com',
-    name: navn, email: epost, country: land || '–', message: besked,
-    updates: nyt ? 'Yes, keep me updated' : 'No', botcheck: kForm.botcheck.checked };
-  if (kVaerk){ data.work = `${kVaerk.title} · ${kVaerk.size||''}`; data.link = link; }
-  try{
-    const r = await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    const j = await r.json().catch(()=>({}));
-    if(!r.ok || j.success===false) throw new Error(j.message||'fejl');
-    kForm.reset(); kForm.classList.add('skjult');
-    document.getElementById('k-tak').classList.remove('skjult');
-    if (window.goatcounter && window.goatcounter.count)
-      window.goatcounter.count({ path: 'inquiry/' + (kVaerk ? kVaerk.id : 'general'), title: 'Message sent', event: true });
-  }catch(err){
-    fejl.innerHTML = `Sorry, the message could not be sent. Please write to <a href="mailto:${MAIL}">${MAIL}</a>.`;
-    fejl.classList.remove('skjult');
-  }
-  knap.disabled = false; knap.textContent = 'Send inquiry';
-};
 
-function luk(){ lys.classList.remove('aaben'); history.replaceState(null,'',location.pathname+location.search); }
+function luk(){ lys.classList.remove('aaben','med-form'); history.replaceState(null,'',location.pathname+location.search); }
 gitter.onclick = e=>{ const f=e.target.closest('.felt'); if(f) vis(+f.dataset.i); };
 document.getElementById('pil-v').onclick = ()=>{ bIdx--; visBillede(); };
 document.getElementById('pil-h').onclick = ()=>{ bIdx++; visBillede(); };
@@ -740,6 +732,7 @@ lys.querySelector('.luk').onclick = luk;
 lys.onclick = e=>{ if(e.target===lys) luk(); };
 document.onkeydown = e=>{
   if(!lys.classList.contains('aaben')) return;
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.key!=='Escape') return;
   if(e.key==='Escape') luk();
   if(e.key==='ArrowLeft'){ bIdx--; visBillede(); }
   if(e.key==='ArrowRight'){ bIdx++; visBillede(); }
@@ -795,7 +788,7 @@ const m = location.hash.match(/work=([^&]+)/);
 if(m){ const i = WORKS.findIndex(v=>v.id===decodeURIComponent(m[1])); if(i>=0) vis(i); }
 
 const mail = `mailto:${MAIL}?subject=${encodeURIComponent('Inquiry from website')}`;
-['mail-knap','mail-knap-2'].forEach(id=>{ const a=document.getElementById(id); a.href='#contact'; a.onclick = e=>{ e.preventDefault(); visKontakt(null); }; });
+['mail-knap','mail-knap-2'].forEach(id=>{ const a=document.getElementById(id); a.href='#contact'; a.onclick = e=>{ e.preventDefault(); visKontakt(); }; });
 document.getElementById('insta-knap').href = INSTAGRAM;
 document.getElementById('aar').textContent = new Date().getFullYear();
 </script>
