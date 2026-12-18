@@ -596,6 +596,7 @@ function vis(i){
   visBillede();
   lys.classList.add('aaben');
   history.replaceState(null,'','#work='+v.id);
+  if (typeof taelVaerk==='function') taelVaerk(v);
 }
 function luk(){ lys.classList.remove('aaben'); history.replaceState(null,'',location.pathname+location.search); }
 gitter.onclick = e=>{ const f=e.target.closest('.felt'); if(f) vis(+f.dataset.i); };
@@ -666,9 +667,20 @@ document.getElementById('insta-knap').href = INSTAGRAM;
 document.getElementById('aar').textContent = new Date().getFullYear();
 </script>
 
-<!-- STATISTIK (GoatCounter, gratis og uden cookie-banner).
-     Når du har en konto på goatcounter.com: erstat DITNAVN med dit kode-navn
-     og fjern kommentar-tegnene omkring linjen nedenfor. -->
-<!-- <script data-goatcounter="https://DITNAVN.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+<!-- STATISTIK (GoatCounter, gratis og uden cookie-banner). Se tallene på brianveis.goatcounter.com -->
+<script>
+/* GoatCounter: tæller kun på brianveis.com (ikke i kladden eller ved test) */
+if (/(^|\.)brianveis\.com$/.test(location.hostname)) {
+  const gc = document.createElement('script');
+  gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+  gc.dataset.goatcounter = 'https://brianveis.goatcounter.com/count';
+  document.body.appendChild(gc);
+}
+/* tæller hvert værk, der bliver åbnet, som "work/<id>" */
+function taelVaerk(v){
+  if (window.goatcounter && window.goatcounter.count)
+    window.goatcounter.count({ path: 'work/' + v.id, title: v.title, event: true });
+}
+</script>
 </body>
 </html>
