@@ -557,19 +557,18 @@ document.getElementById('udd').innerHTML = liste(EDUCATION);
 const lys = document.getElementById('lys');
 function mailTil(v){
   const link = location.href.split('#')[0] + '#work=' + v.id;
-  const emne = `Inquiry: "${v.title}" (${v.id})`;
+  const emne = `Inquiry – ${v.title}`;
   const tekst =
 `Hi ${NAME.split(" ")[0]},
 
-I am interested in the work "${v.title}".
+I'm interested in ${v.title}.
 
-Work reference: ${v.id}
-${[v.medium, v.size, v.year].filter(Boolean).join(', ')}
-See the work: ${link}
-Image: ${absUrl(v.images[0])}
 
-My message:
 
+
+
+–
+${link}
 `;
   return `mailto:${MAIL}?subject=${encodeURIComponent(emne)}&body=${encodeURIComponent(tekst)}`;
 }
