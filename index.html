@@ -819,8 +819,21 @@ document.getElementById('aar').textContent = new Date().getFullYear();
 
 <!-- STATISTIK (GoatCounter, gratis og uden cookie-banner). Se tallene på brianveis.goatcounter.com -->
 <script>
+/* Brians egne besøg: brianveis.com/#mig slår tælling fra i denne browser (også i private vinduer, så længe vinduet er åbent),
+   brianveis.com/#tael slår den til igen. */
+let ikkeTael = false;
+try {
+  if (location.hash === '#mig') { localStorage.setItem('bvMig', '1'); sessionStorage.setItem('bvMig', '1'); }
+  if (location.hash === '#tael') { localStorage.removeItem('bvMig'); sessionStorage.removeItem('bvMig'); }
+  if (location.hash === '#mig' || location.hash === '#tael') history.replaceState(null, '', location.pathname + location.search);
+  ikkeTael = localStorage.getItem('bvMig') === '1' || sessionStorage.getItem('bvMig') === '1';
+} catch (e) {}
+if (ikkeTael) {
+  const f = document.querySelector('footer');
+  if (f) f.insertAdjacentHTML('beforeend', '<span style="display:block;opacity:.5;font-size:11px;margin-top:6px">● Your visits are not counted on this device</span>');
+}
 /* GoatCounter: tæller kun på brianveis.com (ikke i kladden eller ved test) */
-if (/(^|\.)brianveis\.com$/.test(location.hostname)) {
+if (!ikkeTael && /(^|\.)brianveis\.com$/.test(location.hostname)) {
   const gc = document.createElement('script');
   gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
   gc.dataset.goatcounter = 'https://brianveis.goatcounter.com/count';
