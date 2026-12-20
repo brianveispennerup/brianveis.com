@@ -734,7 +734,7 @@ function bindForm(root, v){
       f.reset(); f.classList.add('skjult');
       root.querySelector('.k-tak').classList.remove('skjult');
       if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'inquiry/' + (v ? v.id : 'general'), title: 'Message sent', event: true });
+        window.goatcounter.count({ path: gcSti('inquiry/' + (v ? v.id : 'general')), title: 'Message sent', event: true });
     }catch(err){
       fejl.innerHTML = `Sorry, the message could not be sent. Please write to <a href="mailto:${MAIL}">${MAIL}</a>.`;
       fejl.classList.remove('skjult');
@@ -819,8 +819,8 @@ document.getElementById('aar').textContent = new Date().getFullYear();
 
 <!-- STATISTIK (GoatCounter, gratis og uden cookie-banner). Se tallene på brianveis.goatcounter.com -->
 <script>
-/* Brians egne besøg: brianveis.com/#mig slår tælling fra i denne browser (også i private vinduer, så længe vinduet er åbent),
-   brianveis.com/#tael slår den til igen. */
+/* Brians egne besøg: brianveis.com/#mig gør, at besøg fra denne browser tælles for sig selv under "mig/…"
+   (også i private vinduer, så længe vinduet er åbent). brianveis.com/#tael gør dem almindelige igen. */
 let ikkeTael = false;
 try {
   if (location.hash === '#mig') { localStorage.setItem('bvMig', '1'); sessionStorage.setItem('bvMig', '1'); }
@@ -830,10 +830,12 @@ try {
 } catch (e) {}
 if (ikkeTael) {
   const f = document.querySelector('footer');
-  if (f) f.insertAdjacentHTML('beforeend', '<span style="display:block;opacity:.5;font-size:11px;margin-top:6px">● Your visits are not counted on this device</span>');
+  if (f) f.insertAdjacentHTML('beforeend', '<span style="display:block;opacity:.5;font-size:11px;margin-top:6px">● Your visits are counted separately on this device</span>');
+  window.goatcounter = { path: function (p) { return 'mig' + p; } };
 }
+function gcSti(p){ return (ikkeTael ? 'mig/' : '') + p; }
 /* GoatCounter: tæller kun på brianveis.com (ikke i kladden eller ved test) */
-if (!ikkeTael && /(^|\.)brianveis\.com$/.test(location.hostname)) {
+if (/(^|\.)brianveis\.com$/.test(location.hostname)) {
   const gc = document.createElement('script');
   gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
   gc.dataset.goatcounter = 'https://brianveis.goatcounter.com/count';
@@ -842,7 +844,7 @@ if (!ikkeTael && /(^|\.)brianveis\.com$/.test(location.hostname)) {
 /* tæller hvert værk, der bliver åbnet, som "work/<id>" */
 function taelVaerk(v){
   if (window.goatcounter && window.goatcounter.count)
-    window.goatcounter.count({ path: 'work/' + v.id, title: v.title, event: true });
+    window.goatcounter.count({ path: gcSti('work/' + v.id), title: v.title, event: true });
 }
 </script>
 </body>
