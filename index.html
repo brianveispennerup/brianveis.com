@@ -25,6 +25,17 @@
   "name": "Brian Veis Pennerup",
   "jobTitle": "Painter",
   "url": "https://brianveis.com/",
+  "workLocation": {
+   "@type": "Place",
+   "name": "Studio",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gjellerupvej 105",
+    "postalCode": "8220",
+    "addressLocality": "Aarhus",
+    "addressCountry": "DK"
+   }
+  },
   "image": "https://brianveis.com/billeder/featured-process-studio.jpg",
   "sameAs": [
    "https://www.instagram.com/brian_veis/"
@@ -372,6 +383,10 @@
   .k-top h3{font-size:30px;font-weight:300;line-height:1.25}
   .k-top .k-maal{color:var(--grå);margin-top:8px}
   .k-top .k-under{color:var(--grå);margin-top:4px}
+  .k-adr{margin-top:14px;font-size:14px;color:var(--grå)}
+  .k-adr span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+  .k-adr a{color:inherit;text-decoration:none;border-bottom:1px solid var(--linje)}
+  .k-adr a:hover{color:var(--ink,#262626)}
   .lb-form{margin-top:18px}
   .lb-form .k-lille{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--linje)}
   .lb-form .k-rad{grid-template-columns:92px 1fr;min-height:50px}
@@ -691,7 +706,7 @@ function vis(i){
 function formHTML(v){
   return `<form class="kf" novalidate>
     ${v ? '<div class="k-lille">Send an inquiry</div>'
-        : '<div class="k-top"><h3>Get in touch</h3><div class="k-under">Questions about works, exhibitions or studio visits are welcome.</div></div>'}
+        : '<div class="k-top"><h3>Get in touch</h3><div class="k-under">Questions about works, exhibitions or studio visits are welcome.</div><div class="k-adr"><span>Studio</span><a href="https://www.google.com/maps/search/?api=1&query=Gjellerupvej+105,+8220+Aarhus" target="_blank" rel="noopener">Gjellerupvej 105, 8220 Aarhus</a></div></div>'}
     <label class="k-rad"><span>Full name*</span><input name="name" autocomplete="name" required></label>
     <label class="k-rad"><span>Email*</span><input name="email" type="email" autocomplete="email" required></label>
     <label class="k-rad"><span>Country</span><input name="country" autocomplete="country-name"></label>
