@@ -417,6 +417,16 @@
   .k-send:disabled{opacity:.6;cursor:default}
   .k-fejl{color:#b50e1f;font-size:14px;margin-top:16px}
   .k-fejl a{text-decoration:underline}
+  .nyhed{max-width:620px;margin:64px auto 0;padding-top:40px;border-top:1px solid var(--linje);text-align:center}
+  .nyhed-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grå)}
+  .nyhed p{color:var(--grå);font-size:15px;margin-top:6px}
+  .nyhed-rad{display:flex;gap:10px;max-width:420px;margin:18px auto 0;border-bottom:1px solid var(--linje);align-items:center}
+  .nyhed-rad:focus-within{border-bottom-color:#8e8e8e}
+  .nyhed input[type=email]{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--tekst);padding:12px 0}
+  .nyhed button{border:0;background:none;font:inherit;font-size:15px;color:var(--tekst);cursor:pointer;padding:12px 0 12px 8px;white-space:nowrap}
+  .nyhed button:hover{text-decoration:underline}
+  .nyhed button:disabled{opacity:.5;cursor:default}
+  .nyhed-msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--grå)}
   .k-tak{text-align:center;padding:40px 0}
   .k-tak h3{font-size:30px;font-weight:300}
   .k-tak p{color:var(--grå);margin-top:8px}
@@ -520,6 +530,13 @@
     <section class="sektion" id="contact">
       <h2>Contact</h2>
       <div class="kontakt" id="k-holder"></div>
+      <form class="nyhed" id="nyhed" novalidate>
+        <div class="nyhed-t">Newsletter</div>
+        <p>A few times a year: new works, studio news and exhibitions.</p>
+        <div class="nyhed-rad"><input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Your email" required><button type="submit">Sign up</button></div>
+        <input type="checkbox" name="botcheck" class="skjult" tabindex="-1" autocomplete="off">
+        <div class="nyhed-msg" role="status" aria-live="polite"></div>
+      </form>
     </section>
   </div>
 </main>
@@ -760,6 +777,26 @@ function bindForm(root, v){
 }
 const kHolder = document.getElementById('k-holder');
 kHolder.innerHTML = formHTML(null); bindForm(kHolder, null);
+(function(){
+  const f = document.getElementById('nyhed'); if(!f) return;
+  const msg = f.querySelector('.nyhed-msg'), knap = f.querySelector('button');
+  f.onsubmit = async e=>{
+    e.preventDefault();
+    const epost = f.email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(epost)){ msg.textContent = 'Please enter a valid email.'; return; }
+    if(!FORM_KEY){ location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Newsletter sign-up')}&body=${encodeURIComponent('Please add me to your newsletter: ' + epost)}`; return; }
+    knap.disabled = true; msg.textContent = '';
+    try{
+      const r = await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({ access_key: FORM_KEY, subject: 'Newsletter sign-up', from_name: 'brianveis.com', email: epost, message: 'Newsletter sign-up: ' + epost, updates: 'Yes, keep me updated', botcheck: f.botcheck.checked })});
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok || j.success===false) throw new Error();
+      f.querySelector('.nyhed-rad').style.display = 'none';
+      msg.textContent = "Thank you – you're on the list.";
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: gcSti('newsletter'), title: 'Newsletter sign-up', event: true });
+    }catch(err){ msg.innerHTML = `Sorry, that didn't work. Please write to <a href="mailto:${MAIL}">${MAIL}</a>.`; knap.disabled = false; }
+  };
+})();
 function visKontakt(){
   document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
 }
